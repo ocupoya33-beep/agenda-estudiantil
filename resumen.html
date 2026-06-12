@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Estudiantil — Resumen Académico</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js para los gráficos dinámicos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span>📅</span> Student Planner
+      </div>
+      <nav>
+        <a href="index.html">Activas</a>
+        <a href="completadas.html">Completadas</a>
+        <a href="resumen.html" class="activo">Resumen</a>
+        <a href="asistente.html">🤖 Asistente IA</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <div class="racha-container" title="Días consecutivos de productividad">
+          🔥 <span id="rachaValor">0</span> días
+        </div>
+        <div class="eficiencia-container">
+          <span>Eficiencia:</span>
+          <span id="eficienciaValor">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="resumen-layout">
+      <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        📊 Resumen de Progreso
+      </h2>
+      <p style="color: var(--color-text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+        Revisa las estadísticas globales de tus actividades y tu desempeño segmentado por materia.
+      </p>
+
+      <!-- Control de Periodo -->
+      <div class="resumen-periodo-control">
+        <button id="btnPeriodoAnterior" class="periodo-btn-nav">◀ Anterior</button>
+        <span id="periodoLabel">Semana Actual</span>
+        <button id="btnPeriodoSiguiente" class="periodo-btn-nav">Siguiente ▶</button>
+        
+        <div class="resumen-tabs">
+          <button id="tabSemanal" class="tab-btn activo">Semanal</button>
+          <button id="tabMensual" class="tab-btn">Mensual</button>
+        </div>
+      </div>
+
+      <!-- Contenedor Principal del Resumen -->
+      <div class="resumen-card-contenedor" id="contenedorResumen">
+        <!-- Renderizado dinámico de estadísticas y materias -->
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

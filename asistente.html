@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Estudiantil — Asistente IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span>📅</span> Student Planner
+      </div>
+      <nav>
+        <a href="index.html">Activas</a>
+        <a href="completadas.html">Completadas</a>
+        <a href="resumen.html">Resumen</a>
+        <a href="asistente.html" class="activo">🤖 Asistente IA</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <div class="racha-container" title="Días consecutivos de productividad">
+          🔥 <span id="rachaValor">0</span> días
+        </div>
+        <div class="eficiencia-container">
+          <span>Eficiencia:</span>
+          <span id="eficienciaValor">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-layout" style="display: block; padding-top: 2rem;">
+    <div class="chat-layout">
+      <!-- Status bar for WebLLM -->
+      <div class="model-status-bar" id="webgpu-status-bar">
+        <div class="model-info">
+          <div class="model-status-dot" id="statusDot"></div>
+          <div>
+            <div class="model-name">Gemma 2 (2B) - IA Local</div>
+            <div class="model-status-text" id="statusText">Verificando compatibilidad...</div>
+          </div>
+        </div>
+        <button id="btnInitModel" class="btn-modelo" disabled>
+          ▶ Iniciar Asistente
+        </button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Preparando modelo...</div>
+      </div>
+
+      <!-- Chat Container -->
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <!-- Welcome message -->
+          <div class="chat-welcome" id="welcomeMessage">
+            <div class="chat-welcome-icon">🧠</div>
+            <h3>Tu Asistente de Estudio Personal</h3>
+            <p>Se ejecuta 100% en tu navegador y conoce tus tareas. ¿En qué te puedo ayudar hoy?</p>
+            <div class="chat-suggestions">
+              <button class="btn-suggestion">¿Qué tareas tengo para hoy?</button>
+              <button class="btn-suggestion">Motívame para estudiar</button>
+              <button class="btn-suggestion">Resumen de mis pendientes</button>
+            </div>
+          </div>
+          <!-- Messages will be injected here -->
+        </div>
+
+        <form class="chat-input-area" id="chatForm">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Escribe un mensaje al asistente..." disabled autocomplete="off">
+          <button type="submit" id="btnSend" class="btn-enviar" disabled>
+            Enviar <span>➤</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script> <!-- To keep streaks and efficiency updated -->
+  <script type="module" src="webllm-chat.js"></script>
+</body>
+</html>

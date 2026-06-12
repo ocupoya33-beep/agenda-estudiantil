@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Estudiantil — Tareas Completadas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span>📅</span> Student Planner
+      </div>
+      <nav>
+        <a href="index.html">Activas</a>
+        <a href="completadas.html" class="activo">Completadas</a>
+        <a href="resumen.html">Resumen</a>
+        <a href="asistente.html">🤖 Asistente IA</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <div class="racha-container" title="Días consecutivos de productividad">
+          🔥 <span id="rachaValor">0</span> días
+        </div>
+        <div class="eficiencia-container">
+          <span>Eficiencia:</span>
+          <span id="eficienciaValor">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tareas-panel" style="max-width: 800px; margin: 0 auto; width: 100%;">
+      <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        ✅ Historial de Actividades Completadas
+      </h2>
+      <p style="color: var(--color-text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+        Aquí se muestran todas las tareas, exámenes y proyectos que ya has finalizado con éxito.
+      </p>
+
+      <!-- Barra de Control -->
+      <div class="control-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="inputBusqueda" class="form-control" placeholder="Buscar en completadas...">
+        </div>
+      </div>
+
+      <!-- Contenedor de Listado -->
+      <div class="tareas-lista" id="contenedorTareas">
+        <!-- Tarjetas dinámicas aquí -->
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
